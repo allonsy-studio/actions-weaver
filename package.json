@@ -5,7 +5,7 @@
 	"description": "A GitHub Action for organizational-led markdown templating",
 	"license": "MPL-2.0",
 	"author": "Cassondra Roberts <castastrophe@users.noreply.github.com> (https://allonsy.studio)",
-	"homepage": "https://github.com/allonsy-studio/actions-weaver#readme",
+	"homepage": "https://projects.allons-y.studio/actions-weaver/",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/allonsy-studio/actions-weaver.git"
@@ -32,6 +32,9 @@
 		"bundle": "yarn format && yarn build",
 		"changeset": "opx release add",
 		"coverage": "yarn test --coverage",
+		"docs:build": "eleventy --config=docs/eleventy.config.js",
+		"docs:start": "eleventy --serve --config=docs/eleventy.config.js",
+		"docs:test": "cypress run --project docs",
 		"format": "yarn lint --fix",
 		"lint": "eslint --no-error-on-unmatched-pattern --no-warn-ignored --cache '**/*'",
 		"postpack": "pinst --enable",
@@ -41,14 +44,22 @@
 		"test": "node --experimental-vm-modules $(yarn bin jest)",
 		"version": "opx release version && yarn install --mode update-lockfile"
 	},
+	"resolutions": {
+		"@11ty/eleventy-plugin-bundle@npm:^1.0.4": "patch:@11ty/eleventy-plugin-bundle@npm%3A1.0.5#~/.yarn/patches/@11ty-eleventy-plugin-bundle-npm-1.0.5-31437cd4a7.patch"
+	},
 	"dependencies": {
 		"@actions/core": "^3.0.1",
 		"@actions/github": "^9.1.1"
 	},
 	"devDependencies": {
+		"@11ty/eleventy": "^3.1.6",
+		"@11ty/eleventy-plugin-webc": "^0.11.2",
 		"@allons-y/envoy": "^1.1.0",
 		"@allons-y/opx-cli": "^0.2.0",
 		"@allons-y/opx-release": "^0.1.1",
+		"@allons-y/webc-code-sample": "^0.1.0-beta.1",
+		"@allons-y/webc-oss-site": "^0.1.0-beta.1",
+		"@allons-y/webc-patterns": "^0.1.0-beta.1",
 		"@eslint/compat": "^1.4.1",
 		"@eslint/js": "^10.0.1",
 		"@eslint/json": "^1.2.0",
@@ -56,6 +67,9 @@
 		"@octokit/core": "^7.0.6",
 		"@stylistic/eslint-plugin": "^2.13.0",
 		"@vercel/ncc": "^0.44.1",
+		"axe-core": "^4.11.0",
+		"cypress": "^15.21.1",
+		"cypress-axe": "^1.7.0",
 		"eslint": "^10.4.1",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-jest": "^29.15.2",
@@ -83,6 +97,10 @@
 			"prettier --write --ignore-unknown"
 		],
 		".github/renovate.json": "npx --yes --package renovate -- renovate-config-validator --strict"
+	},
+	"oss-docs": {
+		"flavor": "landing",
+		"site": "docs"
 	},
 	"packageManager": "yarn@4.16.0"
 }
