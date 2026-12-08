@@ -1,0 +1,41 @@
+{
+	"$schema": "https://raw.githubusercontent.com/allonsy-studio/webc-resources/main/packages/webc-patterns/schema/project.schema.json",
+	"appleTouchIcon": "apple-touch-icon.png",
+	"favicon": "favicon.svg",
+	"features": [
+		{
+			"description": "Target repos add a pair of HTML comment markers to the files they want managed. Weaver replaces only what sits between them & leaves the rest of the file alone, so there is no workflow to add on their side.",
+			"title": "Markers, not workflows"
+		},
+		{
+			"description": "Weaver reads & writes through the GitHub API, with no cloning. Changes land on a head branch with one pull request per repo, never as a commit to the base branch.",
+			"title": "One pull request per repo"
+		},
+		{
+			"description": "Templates support escaped values, raw values, & conditionals, with built-in repo & org variables. Pass your own JSON through the variables input to add more.",
+			"title": "Logic-light templates"
+		},
+		{
+			"description": "Set dry-run to render & diff every repo without creating branches or pull requests, so you can check a template change before it ships.",
+			"title": "Dry runs"
+		},
+		{
+			"description": "Secondary rate limits & 5xx errors are retried with backoff, & fail-on-error decides whether a repo that still fails turns the job red.",
+			"title": "Built for the whole org"
+		},
+		{
+			"description": "The pull-requests output lists every pull request opened or updated, & summary counts the opened, updated, skipped, dry-run, & failed repos.",
+			"title": "Outputs you can use"
+		}
+	],
+	"install": "uses: allonsy-studio/actions-weaver@v4",
+	"lede": "Weaver runs from a central repo, such as your org's .github repo, & threads rendered Markdown templates into marked sections of files across your other repos, opening a pull request in each one.",
+	"logo": "wordmark.svg",
+	"ogImage": "og.png",
+	"tagline": "Organization-led Markdown templating for GitHub.",
+	"usage": {
+		"caption": "A workflow in your central repo, such as .github/workflows/sync-templates.yml",
+		"code": "name: Sync templates\non:\n    push:\n        branches: [main]\n        paths: [\"templates/**\"]\n    workflow_dispatch:\n\njobs:\n    sync:\n        runs-on: ubuntu-latest\n        steps:\n            - uses: actions/checkout@v4\n            - id: weaver\n              uses: allonsy-studio/actions-weaver@v4\n              with:\n                  token: ${{ secrets.WEAVER_PAT }}\n                  templates: templates\n            - run: echo '${{ steps.weaver.outputs.pull-requests }}'\n",
+		"language": "yaml"
+	}
+}

@@ -3,7 +3,7 @@ description: A top-down markdown templating tool for GitHub organizations
 author: castastrophe
 branding:
     icon: file-plus
-    color: purple
+    color: gray-dark
 
 inputs:
     token:
