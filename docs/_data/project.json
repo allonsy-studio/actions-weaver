@@ -2,7 +2,6 @@
 	"$schema": "https://raw.githubusercontent.com/allonsy-studio/webc-resources/main/packages/webc-patterns/schema/project.schema.json",
 	"appleTouchIcon": "apple-touch-icon.png",
 	"favicon": "favicon.svg",
-	"faviconIco": "favicon.ico",
 	"features": [
 		{
 			"description": "Target repos add a pair of HTML comment markers to the files they want managed. Weaver replaces only what sits between them & leaves the rest of the file alone, so there is no workflow to add on their side.",
