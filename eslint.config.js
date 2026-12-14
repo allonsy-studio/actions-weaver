@@ -10,7 +10,7 @@ import eslintConfigPrettier from "eslint-config-prettier/flat";
 
 export default defineConfig([
 	{
-		ignores: ["**/node_modules/**", ".yarn/**", ".cache/**", "scripts/template/**", "dist/**"],
+		ignores: ["**/node_modules/**", ".yarn/**", ".cache/**", "scripts/template/**", "dist/**", "docs/_site/**", "docs/_a11y/**"],
 	},
 	{
 		files: ["**/*.js"],
@@ -42,6 +42,19 @@ export default defineConfig([
 			"no-warning-comments": "off",
 		},
 	},
+	// The docs site's accessibility check: Cypress specs & its Node config.
+	{
+		files: ["docs/cypress/**/*.js"],
+		languageOptions: {
+			globals: { ...globals.browser, ...globals.mocha, cy: "readonly", Cypress: "readonly" },
+		},
+	},
+	{
+		files: ["docs/cypress.config.js"],
+		rules: {
+			"no-console": "off",
+		},
+	},
 	{
 		files: ["**/*.test.js"],
 		plugins: { jest },
@@ -63,7 +76,7 @@ export default defineConfig([
 				"asc",
 				{
 					natural: true,
-				}
+				},
 			],
 		},
 	},

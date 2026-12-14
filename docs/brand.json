@@ -1,0 +1,142 @@
+{
+	"concept": "Black warps, gray wefts",
+	"decorations": [
+		{
+			"height": 0.294,
+			"paint": "a",
+			"radius": 0.022,
+			"width": 0.044,
+			"x": -0.793,
+			"y": -0.521
+		},
+		{
+			"height": 0.216,
+			"paint": "a",
+			"radius": 0.028,
+			"width": 0.083,
+			"x": -0.616,
+			"y": -0.66
+		},
+		{
+			"height": 0.305,
+			"paint": "a",
+			"radius": 0.028,
+			"width": 0.083,
+			"x": -0.616,
+			"y": -0.305
+		},
+		{
+			"height": 0.039,
+			"paint": "a",
+			"radius": 0.028,
+			"width": 0.133,
+			"x": -0.4,
+			"y": -0.66
+		},
+		{
+			"height": 0.294,
+			"paint": "a",
+			"radius": 0.028,
+			"width": 0.133,
+			"x": -0.4,
+			"y": -0.521
+		},
+		{
+			"height": 0.039,
+			"paint": "a",
+			"radius": 0.028,
+			"width": 0.133,
+			"x": -0.4,
+			"y": -0.039
+		},
+		{
+			"height": 0.044,
+			"paint": "b",
+			"radius": 0.022,
+			"width": 0.216,
+			"x": -0.86,
+			"y": -0.593
+		},
+		{
+			"height": 0.044,
+			"paint": "b",
+			"radius": 0.022,
+			"width": 0.305,
+			"x": -0.505,
+			"y": -0.593
+		},
+		{
+			"height": 0.083,
+			"paint": "b",
+			"radius": 0.028,
+			"width": 0.039,
+			"x": -0.86,
+			"y": -0.416
+		},
+		{
+			"height": 0.083,
+			"paint": "b",
+			"radius": 0.028,
+			"width": 0.294,
+			"x": -0.721,
+			"y": -0.416
+		},
+		{
+			"height": 0.083,
+			"paint": "b",
+			"radius": 0.028,
+			"width": 0.039,
+			"x": -0.239,
+			"y": -0.416
+		},
+		{
+			"height": 0.133,
+			"paint": "b",
+			"radius": 0.028,
+			"width": 0.216,
+			"x": -0.86,
+			"y": -0.2
+		},
+		{
+			"height": 0.133,
+			"paint": "b",
+			"radius": 0.028,
+			"width": 0.305,
+			"x": -0.505,
+			"y": -0.2
+		}
+	],
+	"favicon": {
+		"fit": "x-height",
+		"glyph": "w",
+		"ink": "#ffffff",
+		"tile": "#000000"
+	},
+	"font": {
+		"axes": {
+			"wght": 700
+		},
+		"file": "https://github.com/allonsy-studio/.github/raw/main/assets/fonts/space-grotesk-var.woff2"
+	},
+	"name": "Weaver",
+	"paint": {
+		"*": "ink"
+	},
+	"palette": {
+		"a": {
+			"dark": "#ffffff",
+			"light": "#000000",
+			"role": "graphic"
+		},
+		"b": {
+			"dark": "#9a9a9a",
+			"light": "#7a7a7a",
+			"role": "graphic"
+		},
+		"ink": {
+			"dark": "#eceef3",
+			"light": "#16181d"
+		}
+	},
+	"text": "weaver"
+}
